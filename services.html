@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подборки — Меломан+</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav role="navigation" aria-label="Основное меню">
+    <a class="logo" href="index.html" aria-label="Меломан+">Меломан<span>+</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="index.html">Каталог</a>
+      <a href="services.html" class="active">Подборки</a>
+      <a href="about.html">О нас</a>
+      <a href="about.html#contacts">Контакты</a>
+      <a href="index.html">Регистрация</a>
+    </div>
+
+    <button class="burger" id="burger-btn"
+            aria-label="Открыть меню" aria-expanded="false"
+            onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-menu" id="mobile-menu" role="menu">
+    <a href="index.html"    role="menuitem">Главная</a>
+    <a href="index.html"    role="menuitem">Каталог</a>
+    <a href="services.html" role="menuitem" class="active">Подборки</a>
+    <a href="about.html"    role="menuitem">О нас</a>
+    <a href="about.html#contacts" role="menuitem">Контакты</a>
+    <a href="index.html"    role="menuitem">Регистрация</a>
+  </div>
+
+  <!-- ===================== ПОДБОРКИ ===================== -->
+  <main>
+    <div class="page active" id="page-playlists">
+      <div class="playlists-wrapper">
+        <h1>Подборки</h1>
+        <div class="playlists-grid">
+          <article class="playlist-card"
+                   onclick="window.location.href='index.html'"
+                   role="button" tabindex="0"
+                   aria-label="Подборка: Утренний заряд">
+            <div class="playlist-img" aria-hidden="true">☀️</div>
+            <div class="playlist-name">Утренний заряд</div>
+          </article>
+          <article class="playlist-card"
+                   onclick="window.location.href='index.html'"
+                   role="button" tabindex="0"
+                   aria-label="Подборка: Рабочий поток">
+            <div class="playlist-img" aria-hidden="true">💼</div>
+            <div class="playlist-name">Рабочий поток</div>
+          </article>
+          <article class="playlist-card"
+                   onclick="window.location.href='index.html'"
+                   role="button" tabindex="0"
+                   aria-label="Подборка: Ночные совы">
+            <div class="playlist-img" aria-hidden="true">🌙</div>
+            <div class="playlist-name">Ночные совы</div>
+          </article>
+          <article class="playlist-card"
+                   onclick="window.location.href='index.html'"
+                   role="button" tabindex="0"
+                   aria-label="Подборка: Хиты 2000-х">
+            <div class="playlist-img" aria-hidden="true">🔥</div>
+            <div class="playlist-name">Хиты 2000-х</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <h2 id="modal-title"></h2>
+      <p  id="modal-body"></p>
+      <button class="btn-primary" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

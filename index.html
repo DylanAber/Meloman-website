@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меломан+ — Слушай музыку, которая вдохновляет</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav role="navigation" aria-label="Основное меню">
+    <a class="logo" href="index.html" aria-label="Меломан+">Меломан<span>+</span></a>
+
+    <!-- Desktop links -->
+    <div class="nav-links">
+      <a onclick="showPage('home')"      id="nav-home"      class="active">Главная</a>
+      <a onclick="showPage('catalog')"   id="nav-catalog">Каталог</a>
+      <a onclick="showPage('playlists')" id="nav-playlists">Подборки</a>
+      <a href="about.html">О нас</a>
+      <a href="about.html#contacts">Контакты</a>
+      <a onclick="showPage('register')"  id="nav-register">Регистрация</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button class="burger" id="burger-btn"
+            aria-label="Открыть меню" aria-expanded="false"
+            onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-menu" id="mobile-menu" role="menu">
+    <a onclick="showPage('home')"      id="mnav-home"      class="active" role="menuitem">Главная</a>
+    <a onclick="showPage('catalog')"   id="mnav-catalog"   role="menuitem">Каталог</a>
+    <a onclick="showPage('playlists')" id="mnav-playlists" role="menuitem">Подборки</a>
+    <a href="about.html"               role="menuitem">О нас</a>
+    <a href="about.html#contacts"      role="menuitem">Контакты</a>
+    <a onclick="showPage('register')"  id="mnav-register"  role="menuitem">Регистрация</a>
+  </div>
+
+  <!-- ===================== PAGE: ГЛАВНАЯ ===================== -->
+  <main>
+
+  <section class="page active" id="page-home" aria-label="Главная">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Слушай музыку,<br>которая вдохновляет</h1>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('catalog')">Слушать</button>
+          <button class="btn-outline" onclick="window.location.href='about.html'">О нас</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="genres-section">
+      <h2>Жанры</h2>
+      <div class="genre-pills">
+        <button class="genre-pill" onclick="goToCatalog('Поп')">Поп</button>
+        <button class="genre-pill" onclick="goToCatalog('Рок')">Рок</button>
+        <button class="genre-pill" onclick="goToCatalog('Хип-Хоп')">Хип-Хоп</button>
+        <button class="genre-pill" onclick="goToCatalog('Джаз')">Джаз</button>
+        <button class="genre-pill" onclick="goToCatalog('Электронная')">Электронная</button>
+        <button class="genre-pill" onclick="goToCatalog('Классика')">Классика</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE: КАТАЛОГ ===================== -->
+  <section class="page" id="page-catalog" aria-label="Каталог треков">
+    <div class="catalog-wrapper">
+      <header class="catalog-header">
+        <h1>Каталог треков</h1>
+      </header>
+
+      <input class="search-input"
+             type="search"
+             id="search-input"
+             placeholder="Поиск по названию или артисту"
+             aria-label="Поиск треков"
+             oninput="filterTracks()">
+
+      <div class="filter-pills" role="group" aria-label="Фильтр по жанру">
+        <button class="filter-pill active" onclick="setFilter('Все', this)">Все</button>
+        <button class="filter-pill" onclick="setFilter('Поп', this)">Поп</button>
+        <button class="filter-pill" onclick="setFilter('Рок', this)">Рок</button>
+        <button class="filter-pill" onclick="setFilter('Хип-Хоп', this)">Хип-Хоп</button>
+        <button class="filter-pill" onclick="setFilter('Джаз', this)">Джаз</button>
+        <button class="filter-pill" onclick="setFilter('Электронная', this)">Электронная</button>
+        <button class="filter-pill" onclick="setFilter('Классика', this)">Классика</button>
+      </div>
+
+      <div class="tracks-grid" id="tracks-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE: ПОДБОРКИ ===================== -->
+  <section class="page" id="page-playlists" aria-label="Подборки">
+    <div class="playlists-wrapper">
+      <h1>Подборки</h1>
+      <div class="playlists-grid">
+        <article class="playlist-card" onclick="openPlaylist('Утренний заряд')"
+                 role="button" tabindex="0" aria-label="Подборка: Утренний заряд">
+          <div class="playlist-img" aria-hidden="true">☀️</div>
+          <div class="playlist-name">Утренний заряд</div>
+        </article>
+        <article class="playlist-card" onclick="openPlaylist('Рабочий поток')"
+                 role="button" tabindex="0" aria-label="Подборка: Рабочий поток">
+          <div class="playlist-img" aria-hidden="true">💼</div>
+          <div class="playlist-name">Рабочий поток</div>
+        </article>
+        <article class="playlist-card" onclick="openPlaylist('Ночные совы')"
+                 role="button" tabindex="0" aria-label="Подборка: Ночные совы">
+          <div class="playlist-img" aria-hidden="true">🌙</div>
+          <div class="playlist-name">Ночные совы</div>
+        </article>
+        <article class="playlist-card" onclick="openPlaylist('Хиты 2000-х')"
+                 role="button" tabindex="0" aria-label="Подборка: Хиты 2000-х">
+          <div class="playlist-img" aria-hidden="true">🔥</div>
+          <div class="playlist-name">Хиты 2000-х</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE: РЕГИСТРАЦИЯ ===================== -->
+  <section class="page" id="page-register" aria-label="Регистрация">
+    <div class="reg-wrapper">
+      <h1>Регистрация</h1>
+      <div class="reg-form-box">
+        <h2>Заполните форму</h2>
+        <form id="reg-form" novalidate onsubmit="event.preventDefault(); handleRegister();">
+
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Имя</label>
+            <input class="form-input" type="text" id="reg-name" placeholder="Иван" autocomplete="given-name">
+            <span class="form-error" id="err-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-input" type="email" id="reg-email" placeholder="ivan@mail.ru" autocomplete="email">
+            <span class="form-error" id="err-email" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Пароль</label>
+            <input class="form-input" type="password" id="reg-password" placeholder="Не менее 6 символов" autocomplete="new-password">
+            <span class="form-error" id="err-password" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Подтверждение пароля</label>
+            <input class="form-input" type="password" id="reg-confirm" placeholder="Повторите пароль" autocomplete="new-password">
+            <span class="form-error" id="err-confirm" role="alert"></span>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="agree">
+            <label for="agree">Согласен с условиями использования</label>
+          </div>
+          <span class="form-error" id="err-agree" role="alert">Необходимо принять условия использования</span>
+
+          <button type="submit" class="btn-reg">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================== PLAYER ===================== -->
+  <aside class="player" id="player" aria-label="Плеер" aria-live="polite">
+    <div class="player-info">
+      <div class="player-track-name" id="player-track-name">—</div>
+      <div class="player-artist" id="player-artist">—</div>
+    </div>
+
+    <div class="player-controls">
+      <div class="player-btns">
+        <button class="ctrl-btn" onclick="prevTrack()" aria-label="Предыдущий трек">⏮</button>
+        <button class="play-btn" id="play-btn" onclick="togglePlay()" aria-label="Пауза/Воспроизведение">▶</button>
+        <button class="ctrl-btn" onclick="nextTrack()" aria-label="Следующий трек">⏭</button>
+      </div>
+      <div class="progress-row">
+        <span class="time-label" id="time-current">0:00</span>
+        <div class="progress-bar" id="progress-bar"
+             onclick="seekTo(event)" role="slider"
+             aria-label="Прогресс воспроизведения">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="time-label" id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-area">
+      <span class="vol-icon" aria-hidden="true">🔊</span>
+      <input type="range" class="volume-slider" id="volume-slider"
+             min="0" max="100" value="80"
+             aria-label="Громкость"
+             oninput="setVolume(this.value)">
+    </div>
+
+    <button class="close-player" onclick="closePlayer()" aria-label="Закрыть плеер">✕</button>
+  </aside>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <h2 id="modal-title"></h2>
+      <p  id="modal-body"></p>
+      <button class="btn-primary" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
